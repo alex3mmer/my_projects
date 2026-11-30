@@ -6,7 +6,8 @@ while True:
     print("Welcome to SQL Database program, choose an option to continue:")
     option = input("1. Add user\n" \
                    "2. Show users\n" \
-                   "3. Exit\n" \
+                   "3. Delete user\n" \
+                   "4. Exit\n" \
                    "Choose an option: ")
 
     if option == "1":
@@ -19,6 +20,12 @@ while True:
         dbf.show_users()
 
     elif option == "3":
+        name = input("Name: ")
+        dbf.delete_user(name)
+
+    elif option == "4":
         break
 
 print("Thank you for using the SQL Database program. Goodbye!")
+
+
