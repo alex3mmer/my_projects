@@ -88,10 +88,10 @@ def test_delete_user(mock_db_cursor):
     
     mock_cursor = mock_db_cursor
 
-    dbf.delete_user("Alice")
+    dbf.delete_user("2")
 
     # Check that a query to delete a user was executed
     mock_cursor.execute.assert_called_once_with(
-        "DELETE FROM my_table WHERE name = %s",
-        ("Alice",)
+        "DELETE FROM my_table WHERE id = %s",
+        ("2",)
     )

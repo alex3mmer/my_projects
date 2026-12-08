@@ -54,20 +54,17 @@ def show_users():
                 print(columns)
 
                 rows = cursor.fetchall()
-                print("hola")
-                print(rows)
-                print(type(rows))
                 for row in rows:
                     print(row)
 
                 return columns, rows
 
-def delete_user(name):
+def delete_user(id):
     """Delete a user from the database.
 
     Args:
-        name: The name of the user.
-    
+        id: The ID of the user to delete.
+
     Returns:
         None
     """
@@ -75,6 +72,6 @@ def delete_user(name):
         with connection:
             with connection.cursor() as cursor:
                 cursor.execute(
-                    "DELETE FROM my_table WHERE name = %s",
-                    (name,)
+                    "DELETE FROM my_table WHERE id = %s",
+                    (id,)
                 )

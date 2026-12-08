@@ -20,8 +20,8 @@ while True:
         dbf.show_users()
 
     elif option == "3":
-        name = input("Name: ")
-        dbf.delete_user(name)
+        id = input("ID: ")
+        dbf.delete_user(id)
 
     elif option == "4":
         break
